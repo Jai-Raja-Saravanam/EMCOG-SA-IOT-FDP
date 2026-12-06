@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+    <head>
+        <title>activity3</title>
+    </head>
+    <body>
+        <label>Num1</label>
+        <input id="num1">
+        <label>Num2</label>
+        <input id="num2">
+        <button id="add">Add</button>
+        <label>sum:</label>
+        <p id="output"></p>
+
+        <script>
+            document.getElementById("add").addEventListener("click",display);     
+            function display()
+            {
+                let number1 = document.getElementById("num1").value;
+                let number2 = document.getElementById("num2").value;
+                let number3 = Number(number1)+Number(number2);
+                document.getElementById("output").innerHTML = number3;
+
+            }
+        </script>
+    </body>    
+</html> 
+
+
+
+

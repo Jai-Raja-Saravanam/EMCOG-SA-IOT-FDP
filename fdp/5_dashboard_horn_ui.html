@@ -1,0 +1,93 @@
+<!doctype html>
+<html>
+<head>
+<title>dashboard</title>
+<style>
+ .dashboard{
+	position:relative;
+ }
+ .dashboard-img{
+	width:100%;
+ }
+
+ .horn_container{
+        position:absolute;
+	left:10%;
+	top:65%;
+	width:8%;
+	height:10%;
+	cursor:pointer;
+ }
+.horn-img{
+	position:absolute;
+	width:100%;
+	height:100%;	
+	opacity:1;
+}
+.horn_pressed-img{
+	position:absolute;
+
+	width:100%;
+	height:100%;	
+	opacity:0;
+}
+#horn_button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#throttle{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10%;
+    height: 10%;
+}
+ 
+
+
+</style>
+</head>
+
+<body>
+<div class="dashboard">
+  <img src="image/dashboard.png" class="dashboard-img">
+<div class="horn_container">
+  <img src="image/Horn.png" class="horn-img" id="horn-img">
+  <img src="image/horn_pressed.png" class="horn_pressed-img" id="horn_pressed-img">
+  <button id="horn_button"></button>
+  <p id="throttle"></p>
+</div>
+</div>
+
+<script>
+  let indicator_state = false;
+  document.getElementById("horn_button").addEventListener("click",horn_fn);
+
+function horn_fn(){
+	
+	  indicator_state = !indicator_state;
+
+	document.getElementById("horn-img").style.opacity=indicator_state?"0":"1";
+
+	document.getElementById("horn_pressed-img").style.opacity=indicator_state?"1":"0";
+
+}
+
+function throttle_fn(){
+	
+	 
+	document.getElementById("horn-img").style.opacity=indicator_state?"0":"1";
+
+	document.getElementById("horn_pressed-img").style.opacity=indicator_state?"1":"0";
+
+}
+</script>
+</body>
+
+</html>

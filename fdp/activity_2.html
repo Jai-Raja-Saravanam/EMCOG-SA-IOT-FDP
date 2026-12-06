@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+    <head>
+        <title>activity2</title>
+    </head>
+    <body>
+        <label>Name:</label>
+        <input id="name">
+        <button id="enter">Enter</button>
+        <p id="output"></p>
+
+        <script>
+            document.getElementById("enter").addEventListener("click",display);
+        function display()
+        {
+            let personName = document.getElementById("name").value;
+            document.getElementById("output").innerHTML = personName;
+        }
+    </script>
+    </body>    
+</html> 
+
+
+
+

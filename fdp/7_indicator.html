@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+<head>
+<title>dashboard</title>
+<style>
+ .dashboard{
+	position:relative;
+ }
+ .dashboard-img{
+	width:100%;
+ }
+
+ .horn_container{
+        position:absolute;
+	left:10%;
+	top:65%;
+	width:8%;
+	height:10%;
+	cursor:pointer;
+ }
+.horn-img{
+	position:absolute;
+	width:100%;
+	height:100%;	
+	opacity:1;
+}
+.horn_pressed-img{
+	position:absolute;
+
+	width:100%;
+	height:100%;	
+	opacity:0;
+}
+#horn_button {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#throttle{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10%;
+    height: 10%;
+}
+ 
+.indicator_container{
+    position:absolute;
+    left:10%;
+    top:37%;
+    height:11%;
+    width:15%;
+}
+.indicator_img{
+    position:absolute;
+    height:100%;
+    width:100%;
+}
+#left_button{
+   position:absolute;
+   left:0%;
+   top:0%;
+   height:100%;
+   width: 30%;
+   cursor:pointer;
+   /*background-color: red;*/
+   opacity:0;
+}
+
+#middle_button{
+   position:absolute;
+   left:35%;
+   top:0%;
+   /*background-color: red;*/
+   height:100%;
+   width: 30%;
+   cursor:pointer;
+   opacity:0;
+}
+#right_button{
+   position:absolute;
+   right:0%;
+   top:0%;
+   /*background-color: yellow;*/
+   height:100%;
+   width: 30%;
+   cursor:pointer;
+   opacity:0;
+}
+
+</style>
+</head>
+
+<body>
+<div class="dashboard">
+  <img src="image/dashboard.png" class="dashboard-img">
+<div class="horn_container">
+  <img src="image/Horn.png" class="horn-img" id="horn-img">
+  <img src="image/horn_pressed.png" class="horn_pressed-img" id="horn_pressed-img">
+  <button id="horn_button"></button>
+</div>
+
+<div class ="indicator_container">
+  <img src="image/indicator_idle.png" class="indicator_img" id="indicator_idle">
+  <img src="image/indicator_left.png" class="indicator_img" id="indicator_left">
+<img src="image/indicator_right.png" class="indicator_img" id="indicator_right">
+<button id="left_button"></button>
+<button id="middle_button"></button>
+<button id="right_button"></button>
+</div>
+
+   <p id="throttle"></p>
+</div>
+
+<script>
+  let firebaseurl = "https://sa-iot-fdb78-default-rtdb.asia-southeast1.firebasedatabase.app/" ;
+  let indicator_state = 0;
+  document.getElementById("horn_button").addEventListener("click",horn_fn);
+
+async function horn_fn(){
+	  let hornurl =firebaseurl+"horn.json" ;
+	  indicator_state =  indicator_state ? 0 : 1;
+
+	document.getElementById("horn-img").style.opacity=indicator_state?"0":"1";
+
+	document.getElementById("horn_pressed-img").style.opacity=indicator_state?"1":"0";
+
+	const response = await fetch(hornurl,{
+		method:"PUT",
+  		headers:{
+			"Content-Type":"application/json"
+		},
+		body: String(indicator_state)
+	});
+	//const result = await response.json();
+
+       // console.log("Firebase response:", result);
+
+//})
+}
+
+document.getElementById("left_button").addEventListener("click",left_indicator_fn);
+document.getElementById("middle_button").addEventListener("click",middle_indicator_fn);
+document.getElementById("right_button").addEventListener("click",right_indicator_fn);
+
+async function left_indicator_fn(){
+	  let indicatorurl =firebaseurl+"indicator.json" ;
+
+	document.getElementById("indicator_left").style.opacity=1;
+	document.getElementById("indicator_idle").style.opacity=0;
+	document.getElementById("indicator_right").style.opacity=0;
+
+	const response = await fetch(indicatorurl,{
+		method:"PUT",
+  		headers:{
+			"Content-Type":"application/json"
+		},
+		body: "3"
+	});
+}
+
+async function middle_indicator_fn(){
+	  let indicatorurl =firebaseurl+"indicator.json" ;
+
+	document.getElementById("indicator_left").style.opacity=0;
+	document.getElementById("indicator_idle").style.opacity=1;
+	document.getElementById("indicator_right").style.opacity=0;
+
+	const response = await fetch(indicatorurl,{
+		method:"PUT",
+  		headers:{
+			"Content-Type":"application/json"
+		},
+		body: "1"
+	});
+}
+
+async function right_indicator_fn(){
+	  let indicatorurl =firebaseurl+"indicator.json" ;
+
+	document.getElementById("indicator_left").style.opacity=0;
+	document.getElementById("indicator_idle").style.opacity=0;
+	document.getElementById("indicator_right").style.opacity=1;
+
+	const response = await fetch(indicatorurl,{
+		method:"PUT",
+  		headers:{
+			"Content-Type":"application/json"
+		},
+		body: "2"
+	});
+}
+
+function throttle_fn(){
+	
+	 
+	document.getElementById("horn-img").style.opacity=indicator_state?"0":"1";
+
+	document.getElementById("horn_pressed-img").style.opacity=indicator_state?"1":"0";
+
+}
+</script>
+</body>
+
+</html>
